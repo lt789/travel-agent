@@ -11,6 +11,7 @@ __pycache__/
 # Local credentials and travel data
 .env
 .env.*
+!/.env.example
 data/
 
 # Build outputs

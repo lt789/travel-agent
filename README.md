@@ -18,7 +18,13 @@ uv run --locked travel_agent.py --demo
 
 ### 正式模式
 
-在项目根目录创建或打开 `.env`，填入自己的 DeepSeek 密钥。酒店和地图供应商配置见「[在线数据源](#在线数据源)」。
+首次运行时，在项目根目录将 [.env.example](.env.example) 复制为 `.env`。如果已有 `.env`，直接编辑它。
+
+```powershell
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
+```
+
+在 `.env` 中填入自己的 DeepSeek 密钥。酒店和地图供应商配置见「[在线数据源](#在线数据源)」。
 
 ```dotenv
 DEEPSEEK_API_KEY=你的真实密钥
@@ -52,7 +58,7 @@ uv run --locked travel_agent.py
 
 ## 本地记忆和工具记录
 
-正式运行使用 `data/<用户名>/`，模拟运行使用 `data/demo/<用户名>/`。`--session` 可在同一用户名下切换会话，`--data-dir` 可设置数据根目录。默认 `.gitignore` 会忽略 `.env`、`.env.*` 和 `data/`，其中包含本地凭据、会话、工具结果和行程记录。
+正式运行使用 `data/<用户名>/`，模拟运行使用 `data/demo/<用户名>/`。`--session` 可在同一用户名下切换会话，`--data-dir` 可设置数据根目录。`.env`、其他本地环境配置和 `data/` 由 `.gitignore` 忽略。公开的 `.env.example` 模板可以随代码提交。
 
 | 内容 | 默认位置 |
 |---|---|
