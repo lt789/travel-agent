@@ -1,0 +1,18 @@
+# uv project files tracked in Git
+!/.python-version
+!/pyproject.toml
+!/uv.lock
+
+# Local Python environments and caches
+.venv/
+.uv-cache/
+__pycache__/
+
+# Local credentials and travel data
+.env
+.env.*
+data/
+
+# Build outputs
+dist/
+*.egg-info/
